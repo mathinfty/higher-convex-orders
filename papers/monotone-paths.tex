@@ -1,0 +1,790 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{mathtools,amssymb,booktabs,array,enumitem}
+\usepackage[a4paper,textwidth=156mm,textheight=243mm,centering,headsep=14pt]{geometry}
+\usepackage[final,protrusion=true,expansion=false]{microtype}
+\usepackage[hidelinks,pdfencoding=auto,unicode]{hyperref}
+\setlist[enumerate]{label=\textup{(\roman*)},leftmargin=2.28em,
+                    topsep=4pt,itemsep=2pt,parsep=0pt}
+\setlength{\emergencystretch}{1.7em}
+\raggedbottom
+\allowdisplaybreaks[1]
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\lean}[1]{{\small\ttfamily\detokenize{#1}}}
+\newcommand{\pos}[1]{(#1)_+}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\norm}[1]{\lVert#1\rVert}
+\hypersetup{
+  pdftitle={Monotone paths for higher convex orders},
+  pdfauthor={Zhijun Yin},
+  pdfsubject={Higher convex orders and real-rooted polynomials},
+  pdfkeywords={higher convex order, majorization, monotone path,
+               total nonnegativity, real-rooted polynomial}}
+\newcommand{\ord}[1]{\preceq_{#1}}
+\newcommand{\ivec}[2]{\langle #1,#2\rangle}
+\title[Monotone paths for higher convex orders]{Monotone paths for higher convex orders}
+\author{Zhijun Yin}
+\date{December 26, 2026}
+\subjclass[2020]{Primary 26D15. Secondary 15B48, 26C10, 60E15}
+\keywords{Higher convex order, majorization, monotone path, total nonnegativity,
+  real-rooted polynomial}
+
+\begin{document}
+\begin{abstract}
+Brady conjectured that two comparable lists of real numbers in any
+higher convex order can be joined by a continuous increasing path with
+the lower power sums fixed. We prove this conjecture. In fact, any two
+sorted lists of the same length can be joined by a path along which
+each coordinate and every sum of truncated powers of a fixed positive
+integer degree vary monotonically. Each quantity takes its direction
+from its own endpoint values. The path has constant speed in the
+$\ell^1$ metric. The proof uses a cofactor construction for a pair of
+totally nonnegative matrices. We also determine when comparison by
+sums implies the polynomial inequalities in a question of Schubr.
+For $k\ge3$ the exact cutoff on every proper interval with at least
+two points is $n\le k+2$. Above this cutoff even a binomial moment
+of a sum of independent Bernoulli variables can reverse the comparison.
+On the whole real line the implication holds at every length.
+\end{abstract}
+\maketitle
+
+\section{Two questions about fixed power sums}\label{sec:intro}
+
+Write $\mathcal C_n=\{x\in\R^n:x_1\le\cdots\le x_n\}$ and
+$p_j(x)=\sum_i x_i^j$. For an integer $r\ge1$ put
+\begin{equation}\label{eq:order}
+ x\ord r y
+ \quad\Longleftrightarrow\quad
+ \sum_i f(x_i)\le\sum_i f(y_i)
+ \quad\text{whenever } f^{(r)}\ge0.
+\end{equation}
+Here $f$ is $r$ times differentiable on $\R$. One obtains the same
+order by requiring $f\in C^r(\R)$. The two lists have the same length.
+Testing with both signs of a polynomial gives $p_j(x)=p_j(y)$ for
+$1\le j<r$. We order the entries increasingly, reversing the convention
+in \cite{Brady}.
+
+The case $r=2$ is majorization. Its straight line segment between
+comparable points of $\mathcal C_n$ is increasing in the order,
+since the inequalities on the tail sums are linear. Already at
+$r=3$ a nonconstant line segment cannot preserve $p_2$. The topology
+of the set with fixed power sums is well understood. For instance,
+Basu and Riener \cite[Proposition~5]{BR} describe its intersection
+with a Weyl chamber in terms of cells. To join two points
+monotonically one has to control the inequalities in
+\eqref{eq:order} between \emph{every} pair of points on the path.
+
+Brady proved the existence of an increasing path when $n=r+1$ and
+when $r=3$ \cite[Theorems~6.1 and~6.2]{Brady}. His Example~6.1
+exhibits an obstruction to a construction that changes just $r$
+entries at a time. His Conjecture~6.5 asks for a continuous path
+without this restriction.
+
+\begin{theorem}\label{thm:brady}
+Let $r\ge1$ and $x,y\in\mathcal C_n$ satisfy $x\ord r y$.
+There is a continuous $\gamma:[0,1]\to\mathcal C_n$ from $x$ to $y$
+such that $\gamma(s)\ord r\gamma(t)$ for $0\le s\le t\le1$.
+Every coordinate varies monotonically, and
+\begin{equation}\label{eq:speed}
+ \norm{\gamma(t)-\gamma(s)}_1=(t-s)\norm{y-x}_1
+ \qquad(0\le s\le t\le1).
+\end{equation}
+In particular $p_1,\ldots,p_{r-1}$ are constant on the path.
+\end{theorem}
+
+The proof will give a statement with no order hypothesis at all.
+For an integer $q\ge1$ and $a\in\R$ write
+\[
+ H_q(a,u)=\pos{u-a}^{q},\qquad
+ \Phi_q(a,x)=\sum_i H_q(a,x_i),\qquad u_+=\max(u,0).
+\]
+For real $u,v$ let $\ivec uv=[\min(u,v),\max(u,v)]$.
+
+\begin{theorem}\label{thm:sim}
+Fix a positive integer $q$. For any $x,y\in\mathcal C_n$ there is a
+continuous path $\gamma$ in $\mathcal C_n$ from $x$ to $y$ satisfying
+\eqref{eq:speed} such that all the functions
+\begin{equation}\label{eq:obs}
+ t\longmapsto\gamma_i(t)\quad(1\le i\le n),
+ \qquad t\longmapsto\Phi_q(a,\gamma(t))\quad(a\in\R)
+\end{equation}
+are monotone. Each is nondecreasing or nonincreasing according to its
+own endpoint values, and is constant if these agree.
+\end{theorem}
+
+For example, take $q=1$, $x=(0,8,8)$ and $y=(2,4,11)$.
+At $a=0,2,6$ the changes in $\Phi_1$ are $1,-1,1$, respectively.
+At $a=1,5$ the profiles agree. The theorem preserves both equalities
+along the path. At $a=1$ the straight segment already fails at its
+midpoint, where the value is $27/2$ instead of $14$.
+
+The path question arose again in work of Schubr \cite[Question~1]{Schubr}
+on real-rooted polynomials. Put
+\[
+ f_x(u)=\prod_{i=1}^n(1+x_i u).
+\]
+Let $I$ be a real interval containing at least two points and take
+$n\ge k+1$. A real linear functional $L$
+on polynomials of degree at most $n$ is \emph{admissible} if
+\begin{equation}\label{eq:admissible}
+ L\left(u^{k+1}\prod_{i=1}^{n-k-1}(1+z_i u)\right)\ge0
+ \qquad(z_i\in I).
+\end{equation}
+For $I=[0,1]$, these include tests of Poisson binomial sums by
+functions with nonnegative $(k+1)$st differences. Indeed, setting
+$u=z-1$ gives the probability generating polynomial. Multiplication
+by $z-1$ takes one forward difference of the test function.
+
+For $x,y\in I^n$ consider the signed comparison
+\begin{equation}\label{eq:signed}
+ (-1)^k\sum_i \varphi(x_i)\ \ge\ (-1)^k\sum_i\varphi(y_i)
+\end{equation}
+for every continuous $\varphi$ on $I$ of class $C^{k+1}$ on its
+interior with $\varphi^{(k+1)}\ge0$ there. Schubr asks whether
+\eqref{eq:signed} implies $L(f_x)\ge L(f_y)$ for every admissible
+$L$. The sign in \eqref{eq:signed} is his convention. In particular
+the comparison is $x\ord{k+1} y$ for odd $k$.
+
+\begin{theorem}\label{thm:threshold}
+For integers $k\ge3$ and $n\ge k+1$, the implication in Schubr's question
+holds for every pair in $I^n$ if and only if
+\[
+ n\le k+2 \quad\text{or}\quad I=\R .
+\]
+On a proper interval the counterexamples may be chosen in its interior.
+For $I=(0,1)$ and $n\ge k+3$ they can be chosen with
+$[u^{k+2}]f_x<[u^{k+2}]f_y$.
+\end{theorem}
+
+In particular, let $N_x$ be the sum of independent Bernoulli
+variables with success probabilities $x_i$. For every $k\ge3$ and
+$n\ge k+3$ there are $x,y\in(0,1)^n$ satisfying \eqref{eq:signed}
+on $[0,1]$ but
+\begin{equation}\label{eq:count}
+ \mathbb E\binom{N_x}{k+2}<\mathbb E\binom{N_y}{k+2}.
+\end{equation}
+Indeed, $\mathbb E(1+u)^{N_x}=f_x(u)$, and the $(k+1)$st forward
+difference of $j\mapsto\binom j{k+2}$ is $j$.
+
+For lists with matching first $k$ power sums, Schubr
+\cite[Theorem~1.2]{Schubr} proves comparability when the difference
+of the counting functions changes sign exactly $k$ times. He also
+discusses the positive answers for $k=1$ on nonnegative intervals
+and $k=2$ on general intervals \cite[Question~1]{Schubr}. For
+$k\ge3$, common extremizers are known on closed intervals
+\cite[Theorem~1.4]{Schubr}. See also Mani and Mittal
+\cite[Theorem~2.1 and Corollary~3.2]{MM} for nonnegative entries and
+Bernoulli sums. The question here is
+whether one can compare \emph{arbitrary pairs} in the same moment
+class. Theorems~\ref{thm:brady} and~\ref{thm:threshold} show why the
+existence of increasing paths alone cannot settle this comparison
+in the affirmative. Section~\ref{sec:example} gives a six-entry
+example. The construction for general $k$ perturbs the polynomial
+of the entries by a quadratic.
+
+\section{A direction determined by two matrices}\label{sec:matrix}
+
+The main difficulty in Theorem~\ref{thm:sim} occurs when several
+threshold sums are already equal to their target values. A direction
+of motion should then have zero derivative in all those rows. Other
+rows impose inequalities on the derivative. We first solve this
+problem for two matrices, one recording derivatives and one recording
+total increments.
+
+All minors below use the inherited orders on the row and column
+indices. A matrix is totally nonnegative if all such minors are
+nonnegative. For this section only we number rows and columns from
+zero. Put $\sigma_j=\sigma(-1)^j$, where $\sigma\in\{-1,1\}$.
+
+\begin{lemma}\label{lem:matrix}
+Let $A,B$ be totally nonnegative matrices of the same size $m\times r$,
+$r\ge1$. Suppose that whenever an ordered minor of $A$ is positive,
+the corresponding minor of $B$ is positive. Put $b_i=\sum_j\sigma_j B_{ij}$.
+There are weights $w_j\ge0$, not all zero, for which
+$d_i=\sum_j\sigma_j w_j A_{ij}$ satisfies
+\[
+ b_i\ge0\ \Longrightarrow\ d_i\ge0,\qquad
+ b_i\le0\ \Longrightarrow\ d_i\le0 .
+\]
+\end{lemma}
+
+\begin{proof}
+Call a strictly increasing row tuple $U=(u_0,\ldots,u_{p-1})$
+eligible if $p<r$,
+\begin{equation}\label{eq:marked}
+ \sigma_j b_{u_j}\le0\quad (0\le j<p)
+ \quad\text{and}\quad
+ A[U,0{:}p]\text{ has rank }p,
+\end{equation}
+where $0{:}p$ denotes the first $p+1$ columns. The empty tuple
+is eligible. Choose one of maximum length, breaking ties by
+minimizing the sum of its row indices. Let $w_j$ for $0\le j\le p$
+be the determinant obtained by deleting column $j$ from $A[U,0{:}p]$.
+Put $w_j=0$ for $j>p$. The empty determinant is one. The rank
+condition and total nonnegativity give the required nontriviality.
+
+Insert a row index $i$ into $U$ at position $h$ in nondecreasing
+order, obtaining $V$. Expansion in the new row gives
+\[
+ d_i=\sigma_h\det A[V,0{:}p].
+\]
+If the determinant is zero there is nothing to prove. Otherwise $V$
+is strictly increasing and the determinant is positive. Suppose
+$\sigma_h b_i\le0$.
+
+If $h<p$, delete the row immediately after $i$ in $V$. This replaces
+$u_h$ by $i<u_h$, preserving the signs in \eqref{eq:marked}. The
+remaining rows are independent on the first $p+1$ columns, so the
+new tuple contradicts minimality of the index sum. If $h=p$ and
+$p+1<r$, the longer tuple $V$ is eligible, also a contradiction.
+
+It remains that $h=p$ and $p+1=r$. The square matrix $B[V,0{:}p]$
+has positive determinant. Replace its first column by $b$ restricted
+to $V$. The new determinant equals $\sigma$ times the old one.
+But expansion in that column, followed by multiplication by $\sigma$,
+gives a sum of the nonpositive terms $\sigma_j b_{V_j}$ times
+nonnegative minors. This contradiction proves $\sigma_h b_i>0$.
+\end{proof}
+
+The last step is a sign non-reversal argument. For a totally
+nonnegative matrix the general sign conclusion can be weak
+\cite{CKK}. Here the selected square submatrix is nonsingular,
+which gives the strict sign needed in the proof. The row tuple
+gives a single set of weights in the presence of ties. In fact, the proof uses the assumption on corresponding minors
+only for minors of size $r$.
+
+\section{Truncated powers and separated intervals}\label{sec:kernel}
+
+Fix a positive integer $q$ and thresholds $a_1<\dots<a_m$. Write
+$H(u)=(H_q(a_i,u))_{i=1}^m$. At $u$ use the derivative from the
+side of $v\ne u$, with respect to the increasing coordinate,
+\[
+ D_q(a;u,v)=
+ \begin{cases}
+ q(u-a)^{q-1},&a<u\ \text{or } a=u<v,\\
+ 0,&\text{otherwise}.
+ \end{cases}
+\]
+For $q=1$ use $0^0=1$. Write $D(u,v)$ for the column of these
+derivatives. The derivative of $H(u+h(v-u))$ at $h=0+$ is
+$(v-u)D(u,v)$.
+
+\begin{lemma}\label{lem:kernel}
+Suppose $J_1,\ldots,J_r$ are closed bounded intervals of positive
+length with $\max J_j\le\min J_{j+1}$. In each $J_j$ choose a finite
+nonempty family $\mathcal P_j$ of pairs $(u,v)$ of distinct points,
+allowing repetitions. The matrices with columns
+\begin{equation}\label{eq:columns}
+ A_j=\sum_{(u,v)\in\mathcal P_j}|v-u|D(u,v),\qquad
+ B_j=\sum_{(u,v)\in\mathcal P_j}\bigl(H(\max(u,v))-H(\min(u,v))\bigr)
+\end{equation}
+satisfy the assumptions of Lemma~\ref{lem:matrix}.
+\end{lemma}
+
+\begin{proof}
+We first verify nonnegativity of every ordered determinant made of
+single columns $D(u_j,v_j)$ with $(u_j,v_j)$ in the indicated
+intervals. When $q=1$ each column consists of an initial string of
+ones followed by zeros. The lengths of the strings are nondecreasing.
+Indeed, at a common endpoint the derivative from the left precedes
+the derivative from the right. A square determinant of this form
+is zero or one.
+
+For the induction step, the derivative column in degree $q+1$ is
+$(q+1)H(u_j)$ in degree $q$. Fix the selected rows and columns.
+Subtract each preceding value column from the next one, starting
+at the right. For the first column subtract the zero vector $H(u_0)$
+with $u_0$ smaller than all points and all thresholds. The resulting
+columns are integrals of the degree $q$ derivative column over
+successive intervals $[u_{j-1},u_j]$. Their determinant is nonnegative
+by multilinearity and induction. Indeed, the integrand is nonnegative
+off the finitely many hyperplanes on which an integration variable
+is a knot or an endpoint. An interval of zero length gives a zero
+column.
+
+Nonnegativity for $A$ follows by expanding the sums. For $B$ use
+\[
+ H(\max(u,v))-H(\min(u,v))
+   =\int_{\min(u,v)}^{\max(u,v)} D(w)\dd w ,
+\]
+where the values at knots do not affect the integral.
+If a minor of $A$ is positive, some choice of one pair per selected
+column gives a strictly positive determinant of derivatives. Move
+each chosen $u$ a small distance towards its $v$. The determinant
+tends to its positive one-sided value, also when $q=1$. It is thus
+positive on a product of open intervals of positive lengths. Its
+integral gives a positive term in the corresponding minor of $B$.
+Every other term is nonnegative.
+\end{proof}
+
+\begin{lemma}\label{lem:move}
+For $x,y\in\mathcal C_n$ with $x\ne y$ and any finite family of
+thresholds, there is a line segment $z(h)$, $0\le h\le1$, starting
+at $x$ in $\mathcal C_n$, with
+\[
+ z_i(h)\in\ivec{x_i}{y_i},\qquad
+ \norm{y-z(h)}_1=\norm{y-x}_1-ch
+ \quad\text{for some }c>0.
+\]
+For each selected $a$, put $b=\Phi_q(a,y)-\Phi_q(a,x)$ and
+$d=\left.\frac{d}{dh}\right|_{0+}\Phi_q(a,z(h))$. Then
+$b\ge0$ implies $d\ge0$ and $b\le0$ implies $d\le0$.
+\end{lemma}
+
+\begin{proof}
+Remove the indices at which $x_i=y_i$. In the remaining list take
+the maximal consecutive blocks $G_j$ on which $y_i-x_i$ has one
+sign. These signs alternate. The closed hulls $J_j$ of the intervals
+$\ivec{x_i}{y_i}$ in each block are ordered as in
+Lemma~\ref{lem:kernel}. To see this, if $i<l$ move in opposite
+directions, then the upper endpoint at $i$ is at most the lower
+endpoint at $l$, by either $x_i\le x_l$ or $y_i\le y_l$.
+Apply this observation to adjacent blocks.
+
+Use Lemma~\ref{lem:kernel} with the pairs $(x_i,y_i)$ in their
+respective blocks, sorting the thresholds and dropping repetitions.
+The signed sum of the columns of $B$ is the vector of changes
+$\Phi_q(a,y)-\Phi_q(a,x)$. Use the weights of
+Lemma~\ref{lem:matrix}, scaled so their maximum is one, and put
+\[
+ z_i(h)=x_i+hw_j(y_i-x_i)\qquad(i\in G_j).
+\]
+Keep the removed entries fixed. The common weight preserves the
+order within each block. Separation preserves it between blocks,
+and every removed entry separates the entries on either side.
+Here $c=\sum_j w_j\sum_{i\in G_j}|y_i-x_i|>0$. The derivative
+vector is exactly the weighted signed sum of the columns of $A$.
+\end{proof}
+
+\section{From a direction to a path}\label{sec:path}
+
+The direction of Lemma~\ref{lem:move} need not keep a tied threshold
+sum exactly fixed for any positive time. The following argument
+allows an error proportional to the distance already travelled.
+
+\begin{lemma}\label{lem:between}
+Let $x,y\in\mathcal C_n$, $D=\norm{y-x}_1$ and $0\le R\le D$.
+There is a $z\in\mathcal C_n$ with $\norm{y-z}_1=R$ such that
+\begin{equation}\label{eq:box}
+ z_i\in\ivec{x_i}{y_i}\quad\text{for all }i,\qquad
+ \Phi_q(a,z)\in\ivec{\Phi_q(a,x)}{\Phi_q(a,y)}
+      \quad\text{for all }a\in\R.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Write $d(z)=\norm{y-z}_1$ and let $[\ell_a,u_a]$ be the interval on
+the right of \eqref{eq:box}. Fix a finite set $T$ of thresholds and
+$\eps>0$. Minimize $d(z)$ on the compact set given by
+$z\in\mathcal C_n$, the coordinate bounds in \eqref{eq:box},
+$d(z)\ge R$ and
+\begin{equation}\label{eq:slack}
+ \ell_a-\eps(D-d(z))\le \Phi_q(a,z)\le
+ u_a+\eps(D-d(z))\qquad(a\in T).
+\end{equation}
+It contains $x$. Let $z$ be a minimizer.
+
+If $d(z)>R$, apply Lemma~\ref{lem:move} from $z$ towards $y$ for
+the thresholds in $T$. On the segment $z(h)$ the quantity
+$\eps(D-d(z(h)))$ increases at rate $\eps c>0$. At a lower
+equality in \eqref{eq:slack}, $\Phi_q(a,z)\le\Phi_q(a,y)$,
+so the threshold sum has nonnegative right derivative. At an upper
+equality its right derivative is nonpositive. In both cases the
+slack in the corresponding inequality has strictly positive right
+derivative. Strict inequalities persist by continuity. Thus for all
+sufficiently small $h>0$ the segment is feasible and has smaller
+distance, a contradiction. It follows that $d(z)=R$.
+
+In the intersection of the compact coordinate box with $\mathcal C_n$
+and $d(z)=R$, impose
+\eqref{eq:slack} separately for every pair $(a,\eps)$ with
+$\eps>0$. Any finite group of these closed conditions is satisfied
+by using its smallest $\eps$ in the preceding argument.
+Compactness gives a common point. Letting $\eps$ decrease to zero
+gives \eqref{eq:box}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:sim}]
+Place the endpoints at times $0$ and $1$. On each successive dyadic
+subinterval, apply Lemma~\ref{lem:between} to its endpoint lists with
+$R$ equal to half their distance. For each observable in
+\eqref{eq:obs} the inserted value lies between the two adjacent
+values, hence all the dyadic values remain monotone in the required
+direction. Coordinate monotonicity makes the distances additive along
+the resulting chain. Consequently \eqref{eq:speed} holds for all
+dyadic $s\le t$. Extend by continuity to $[0,1]$. The chamber is
+closed and each observable is continuous in the list, so all the
+assertions persist.
+\end{proof}
+
+For completeness we give the test reduction needed to pass from
+Theorem~\ref{thm:sim} to Theorem~\ref{thm:brady}. The truncated-moment
+criterion is classical. See \cite[Theorems~3.2 and~3.5]{DLS} and
+\cite[Lemma~2.2]{Brady}.
+
+\begin{lemma}\label{lem:test}
+For every positive integer $q$ one has $x\ord{q+1} y$ if and only if
+\begin{equation}\label{eq:criterion}
+ p_j(x)=p_j(y)\quad(1\le j\le q),\qquad
+ \Phi_q(a,x)\le\Phi_q(a,y)\quad(a\in\R).
+\end{equation}
+It is equivalent to use $C^{q+1}$ tests on $\R$, or continuous
+tests on any interval containing the entries which are
+$C^{q+1}$ in its interior, with the required derivative sign.
+\end{lemma}
+
+\begin{proof}
+For smooth tests and matching moments, Taylor's formula from the
+left endpoint of any interval $[A,B]$ containing the entries gives
+\begin{equation}\label{eq:taylor}
+ \sum_i(f(y_i)-f(x_i))=
+ \frac1{q!}\int_A^B
+  \bigl(\Phi_q(a,y)-\Phi_q(a,x)\bigr)f^{(q+1)}(a)\dd a .
+\end{equation}
+The lower moments are forced by polynomial tests. Every nonnegative
+continuous function is the $(q+1)$st derivative of a $C^{q+1}$
+function, so a strict failure of the threshold inequality is detected
+by a test in \eqref{eq:taylor}, enlarging $[A,B]$ if necessary.
+
+For an ordinary $(q+1)$st derivative of nonnegative sign, the
+$q$th derivative is continuous and nondecreasing. The averages
+$h^{-1}\int_0^h f(u+v)\dd v$ for $h>0$ are $C^{q+1}$ with
+nonnegative $(q+1)$st derivative. They converge to $f$ pointwise.
+For tests defined on an interval, restrict first to a compact
+nondegenerate subinterval containing all entries. Contract the entries
+towards its midpoint by a common factor strictly between zero and one.
+The conditions \eqref{eq:criterion} are preserved by increasing affine
+maps. Apply \eqref{eq:taylor} on a compact subinterval of the interior
+and let the contraction factor increase to one.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:brady}]
+For $r=1$ the comparison is coordinatewise, as one sees by testing
+smooth increasing approximations of steps. Use the straight segment.
+For $r=q+1\ge2$ apply Theorem~\ref{thm:sim}. The threshold sums
+are nondecreasing by Lemma~\ref{lem:test}. At every threshold $a$
+below all the entries they agree at the two endpoints, by expansion
+of $\sum_i(x_i-a)^q$. Hence they are constant along the path at all
+such $a$. Comparing coefficients as polynomials in $a$ gives equality
+of all the power sums through degree $q$. Another use of
+Lemma~\ref{lem:test} proves the assertion for every $s\le t$.
+\end{proof}
+
+\section{A six-entry obstruction}\label{sec:example}
+
+Here is a counterexample to the implication of
+Theorem~\ref{thm:threshold} when $k=3$, $n=6$. Take $I=[-16,16]$
+and use the multisets
+\begin{equation}\label{eq:six}
+ x=\{\pm2,\pm13,\pm14\},\qquad y=\{\pm7,\pm8,\pm16\}.
+\end{equation}
+The odd power sums vanish and the sums of squares of the three
+positive entries are both $369$. Set $G(t)=\Phi_3(t,y)-\Phi_3(t,x)$.
+Symmetry and cancellation of the first three power sums give
+$G(-t)=G(t)$. On $[0,2]$, $G(t)=2+6t^2$. On $[2,8]$,
+\[
+ G(t)\ge 2+6t^2-(t-2)^3\ge2.
+\]
+For $t\ge8$, each of $\pos{14-t}$ and $\pos{13-t}$ is at most
+$\tfrac34\pos{16-t}$. Thus $G\ge0$ on the whole line, which is
+\eqref{eq:signed} by Lemma~\ref{lem:test}.
+
+Write $[u^j]$ for coefficient extraction. The functional
+$L=256[u^4]-[u^6]$ is admissible since $256-z_1z_2\ge0$ for
+$z_1,z_2\in I$. Yet
+\[
+ f_x-f_y=2520u^4+670320u^6,\qquad
+ L(f_x-f_y)=-25200.
+\]
+For the unit interval replace each entry $v$ by $(16+v)/32$,
+writing $\tilde x,\tilde y$ for the transformed lists.
+The functional $[u^5]-2[u^6]$ is now admissible by
+$z_1(1-z_2)+z_2(1-z_1)\ge0$, and its value on the transformed
+difference is $-50400/32^6$. This last functional has a direct
+probabilistic interpretation. For $(g(0),\ldots,g(6))=(0,0,0,0,0,1,4)$
+the fourth differences are $(0,1,0)$ and
+$\mathbb E g(N_{\tilde x})=[u^5]f_{\tilde x}-2[u^6]f_{\tilde x}$.
+
+\section{The exact size threshold}\label{sec:size}
+
+We use the monic polynomial of the entries,
+\[
+ P_x(T)=\prod_{i=1}^n(T-x_i)=T^n f_x(-1/T).
+\]
+The second expression is a polynomial identity after expansion.
+
+\subsection{At most two undetermined coefficients}
+Suppose \eqref{eq:signed} holds. Newton's identities show that
+$f_x-f_y$ has zero coefficients through degree $k$, since the first
+$k$ power sums agree. To determine the signs of the remaining terms
+when $n\le k+2$ we use both ends of the lists.
+
+By Lemma~\ref{lem:test}, the inequality \eqref{eq:signed} holds for
+the truncated powers $\pos{v-t}^k$ in the variable $v$. Since
+\[
+ \pos{v-t}^k+(-1)^k\pos{t-v}^k=(v-t)^k,
+\]
+moment equality gives $\sum_i\pos{t-x_i}^k\le\sum_i\pos{t-y_i}^k$.
+Consequently $\min x\ge\min y$. The right truncated powers give
+$\max x\le\max y$ if $k$ is odd, and $\max x\ge\max y$ if $k$
+is even.
+
+Let $l$ and $h$ be the minimum and maximum of the combined lists.
+If $l=h$ there is nothing to prove. For $n=k+1$, write
+$f_x-f_y=a u^{k+1}$. Then
+\[
+ a=\prod_i(x_i-l)-\prod_i(y_i-l)\ge0,
+\]
+since the second product vanishes. For $n=k+2$, write
+$f_x-f_y=u^{k+1}(a+b u)$. Now
+\[
+ b-la=\prod_i(x_i-l)-\prod_i(y_i-l)\ge0,\qquad
+ ha-b=(-1)^{k+1}\bigl(P_x(h)-P_y(h)\bigr)\ge0.
+\]
+The last sign uses the stated comparison of the maxima. Thus
+$a\ge0$, with $b=0$ if $a=0$, and $b/a\in[l,h]$ otherwise.
+In either length the difference is a nonnegative multiple of a
+polynomial in \eqref{eq:admissible}.
+
+For $I=\R$ the expression in \eqref{eq:admissible} is nonnegative
+and affine in each $z_i$ separately. Hence it is constant. Comparing
+coefficients shows that $L(u^{k+1})\ge0$ and $L(u^j)=0$ for
+$k+2\le j\le n$. Newton's identity gives
+\[
+ (k+1)[u^{k+1}](f_x-f_y)=(-1)^k(p_{k+1}(x)-p_{k+1}(y))\ge0
+\]
+by \eqref{eq:signed}, proving the result for any $n$ on the line.
+
+\subsection{A spline that remains nonnegative under insertion}
+For a list $z$ of $k+3$ distinct real numbers put
+\begin{equation}\label{eq:spline}
+ v_i(z)=\frac{z_i^2+10}{P_z'(z_i)},\qquad
+ S_k(z,t)=\sum_i v_i(z)\pos{z_i-t}^{k-1}.
+\end{equation}
+By taking the highest coefficient in the Lagrange interpolation
+formula for $(T^2+10)Q(T)$, we have
+\begin{equation}\label{eq:cancel}
+ \sum_i v_i(z)Q(z_i)=0\qquad(\deg Q<k).
+\end{equation}
+In particular $S_k(z,\cdot)$ vanishes outside the range of the nodes.
+The choice of six initial nodes below is suggested by Brady's
+Example~6.1. At those nodes Brady's tangent is twice the vector
+in \eqref{eq:spline} with $10$ replaced by $11$. That choice gives
+$S_3(z,0)=0$. The value $10$ leaves strict positivity there.
+
+\begin{lemma}\label{lem:increase}
+For each $k\ge3$ the spline $S_k(z,\cdot)$ is nonnegative whenever
+the first six nodes are sufficiently close to $(-3,-2,-1,1,2,3)$
+and all $k+3$ nodes are distinct.
+\end{lemma}
+
+\begin{proof}
+At these six nodes and $k=3$ the weights at $1,2,3$ are respectively
+$11/48,-7/30,19/240$ and those at the opposite nodes have opposite
+signs. By \eqref{eq:cancel} the spline is even. On $[0,1]$ it equals
+$(1+9t^2)/120$. On $[1,2]$ it is positive because
+$3-t\ge2(2-t)$ and $4\cdot19/240>7/30$. On $[2,3)$ only the
+last node contributes. Positivity on $[-5/2,5/2]$ persists under
+small changes of the six nodes by compactness. To the right of this
+interval only the last node can contribute and its weight stays
+positive. On the left use \eqref{eq:cancel} to write the spline as
+$-\sum_i v_i(z)\pos{t-z_i}^2$. Only the first node can contribute,
+and its weight stays negative.
+
+Append a distinct node $\lambda$ to $z$ and let $w=(z,\lambda)$.
+Since $P_w(T)=(T-\lambda)P_z(T)$,
+$v_i(z)=(z_i-\lambda)v_i(w)$ at the old nodes. Put $F(t)=S_{k+1}(w,t)$.
+Direct differentiation gives
+\begin{equation}\label{eq:lift}
+ S_k(z,t)=F(t)-\frac{t-\lambda}{k} F'(t).
+\end{equation}
+If $F$ takes a negative value it has a negative global minimum,
+where $F'=0$. This contradicts the nonnegativity of the left hand
+side of \eqref{eq:lift}. Induction completes the proof.
+\end{proof}
+
+\subsection{Moving the nodes to the positive half-line}
+To violate the comparison by a coefficient functional we first
+move the nodes to $(0,\infty)$. Take $\rho=31/10$, so that
+$3<\rho<\sqrt{10}$. Put
+\[
+ D(t)=\rho-t,\qquad w(t)=\frac{\rho+t}{\rho-t},\qquad
+ N(W)=\rho^2(W-1)^2+10(1+W)^2 .
+\]
+For distinct nodes $z_i$ in $(-\rho,\rho)$ write $w_i=w(z_i)$
+and define
+\[
+ S_k^N(w,t)=\sum_i \frac{N(w_i)}{P_w'(w_i)}\pos{w_i-t}^{k-1}.
+\]
+For $|t|<\rho$ we have
+\begin{equation}\label{eq:project}
+ S_k^N(w,w(t))=
+ \frac{\prod_j D(z_j)}{2\rho D(t)^{k-1}}\,S_k(z,t).
+\end{equation}
+Indeed, $w_i-w(t)=2\rho(z_i-t)/(D(z_i)D(t))$ and
+$N(w_i)=4\rho^2(z_i^2+10)/D(z_i)^2$. Substitution in the
+product for $P_w'(w_i)$ gives \eqref{eq:project} term by term.
+
+Start with the six nodes of Lemma~\ref{lem:increase} and $k-3$
+additional distinct nodes in $(0,1)$. Let $y$ be their image under
+$w$. Since $w$ maps $(-\rho,\rho)$ homeomorphically onto $(0,\infty)$,
+\eqref{eq:project} shows that $S_k^N$ is nonnegative at all positive
+thresholds throughout a neighborhood of $y$. At nonpositive thresholds
+it vanishes by \eqref{eq:cancel} with $T^2+10$ replaced by $N(T)$.
+The same interpolation proof applies to any quadratic.
+
+\subsection{Perturbing the roots}
+For small $s\ge0$ consider the roots $x_i(s)$ of
+\begin{equation}\label{eq:perturb}
+ P_y(T)+(-1)^{k+1}sN(T).
+\end{equation}
+They are distinct, positive and smooth in $s$, with $x(0)=y$.
+Indeed, the derivative of $(-1)^kP_y(T)/N(T)$ is nonzero at each
+node. The local inverses at zero supply all $k+3$ roots.
+Differentiating \eqref{eq:perturb} gives
+\[
+ x_i'(s)=(-1)^k\frac{N(x_i(s))}{P_{x(s)}'(x_i(s))}.
+\]
+Thus the power sums through degree $k$ are constant by the quadratic
+version of \eqref{eq:cancel}. On a common interval of small positive
+$s$, for every $t\in\R$ we have
+\begin{equation}\label{eq:positive}
+ \frac{d}{ds}\bigl((-1)^k\Phi_k(t,x(s))\bigr)
+        =k S_k^N(x(s),t)\ge0.
+\end{equation}
+Put $x=x(s)$ for one such $s>0$. By Lemma~\ref{lem:test} these
+lists satisfy \eqref{eq:signed}. Passing to the products gives
+\begin{equation}\label{eq:quadratic}
+ f_x(u)-f_y(u)=s u^{k+1}
+ \bigl((\rho^2+10)-2(10-\rho^2)u+(\rho^2+10)u^2\bigr).
+\end{equation}
+The coefficient of $u^{k+2}$ is strictly negative.
+
+\subsection{Any length and any proper interval}
+Append $j=n-k-3$ copies of a common number $\eta>0$ to the lists.
+This preserves \eqref{eq:signed} and multiplies \eqref{eq:quadratic}
+by $(1+\eta u)^j$. Choose $\eta$ so small that
+$j\eta(\rho^2+10)<2(10-\rho^2)$. Continue to denote the augmented
+lists by $x,y$ and put $d=n-k-1$. We have
+$[u^{k+2}](f_x-f_y)<0$. Positive dilation preserves this sign and
+the signed comparison. In particular we can place all entries in
+$(0,1)$, proving \eqref{eq:count}.
+
+Every proper interval has a finite lower or upper endpoint $A$.
+For a finite lower endpoint use the functional
+\begin{equation}\label{eq:functional}
+ L_A(f)=[u^{k+2}]f-dA[u^{k+1}]f .
+\end{equation}
+Its value on a generator in \eqref{eq:admissible} is
+$\sum_i(z_i-A)\ge0$. Apply the map $v\mapsto A+bv$ to both lists
+with $b>0$ small, placing them in the interior of $I$. Writing
+$\tilde x$ for the transformed list gives
+\[
+ f_{\tilde x}(u)=(1+Au)^n f_x\left(\frac{bu}{1+Au}\right).
+\]
+The difference of the two original products starts in degree $k+1$.
+It follows that
+$L_A(f_{\tilde x}-f_{\tilde y})=b^{k+2}[u^{k+2}](f_x-f_y)<0$.
+
+For a finite upper endpoint use $-L_A$ and the map $v\mapsto A-bv$.
+Composition with this map changes the sign of the $(k+1)$st
+derivative precisely when $k$ is even. In that case interchange the
+two lists. This preserves \eqref{eq:signed} and gives the same
+strictly negative result for the new functional. This proves
+Theorem~\ref{thm:threshold}.
+
+\section{Formal verification}\label{sec:formal}
+
+The accompanying file \lean{HigherConvexity.lean} uses Lean~4.24.0
+and the corresponding release of Mathlib. The table omits the common
+namespace \lean{Brady}. In the lower part it also omits
+\lean{Threshold}.
+
+\begin{center}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.405\linewidth}>{\raggedright\arraybackslash}p{.555\linewidth}@{}}
+\toprule
+Result & Lean declaration\\
+\midrule
+Theorem~\ref{thm:brady} & \lean{brady_conjecture}\\
+Theorem~\ref{thm:sim} & \lean{simultaneous_path}\\
+Lemmas~\ref{lem:matrix} and~\ref{lem:kernel} & \lean{move_matrix}, \lean{kernel_tn}\\
+Lemmas~\ref{lem:move} and~\ref{lem:between} & \lean{hasMove}, \lean{towards_of_move}, \lean{between}\\
+Lemma~\ref{lem:test}, tests on $\R$ & \lean{convex_iff}, \lean{classical_iff}\\
+Examples in Section~\ref{sec:example} & \lean{Schubr.counterexample}, \lean{Schubr.counterexample_unit}\\
+\midrule
+Theorem~\ref{thm:threshold} & \lean{schubr_interval}, \lean{all_intervals}\\
+Signed test reduction & \lean{Intervals.of_tests}, \lean{Intervals.to_tests}\\
+Short lists and the real line & \lean{Intervals.short}, \lean{Intervals.whole}\\
+Lemma~\ref{lem:increase} & \lean{Nodes.six_begin}, \lean{Nodes.lift}, \lean{positive_near}\\
+Equations \eqref{eq:project} and \eqref{eq:quadratic} & \lean{Project.transport_term}, \lean{PositiveRoot.witness_of}\\
+Arbitrary proper interval & \lean{Intervals.proper_failure}\\
+Binomial moment \eqref{eq:count} & \lean{binomial_reversal}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The formal path construction takes a maximal chain of intermediate
+points and parametrizes its compact image by the remaining distance.
+The parametrization is extended constantly outside $[0,1]$.
+The final statement uses descending lists, as in \cite{Brady}.
+In the polynomial statement Lean uses linear functionals on all real
+polynomials. Only their restrictions through degree $n$ occur and
+every functional on that subspace extends by deleting higher terms
+before evaluation.
+
+\smallskip
+\noindent\textit{Disclosure.} The development of the mathematical
+arguments, the formal proofs and the manuscript involved substantial
+use of generative AI tools.
+
+\begin{thebibliography}{9}
+
+\bibitem{BR}
+S.~Basu and C.~Riener,
+\emph{Vandermonde varieties, mirrored spaces, and the cohomology of
+symmetric semi-algebraic sets},
+Found. Comput. Math. \textbf{22} (2022), 1395--1462.
+\href{https://doi.org/10.1007/s10208-021-09519-7}{doi:10.1007/s10208-021-09519-7}.
+We use the numbering in \href{https://arxiv.org/abs/1812.10994}{arXiv:1812.10994}.
+
+\bibitem{Brady}
+Z.~Brady, \emph{Inequalities and higher order convexity}, 2011,
+\href{https://arxiv.org/abs/1108.5249}{arXiv:1108.5249}.
+
+\bibitem{CKK}
+P.~N.~Choudhury, M.~R.~Kannan and A.~Khare,
+\emph{Sign non-reversal property for totally non-negative and totally
+positive matrices, and testing total positivity of their interval hull},
+Bull. Lond. Math. Soc. \textbf{53} (2021), 981--990.
+\href{https://doi.org/10.1112/blms.12475}{doi:10.1112/blms.12475}.
+
+\bibitem{DLS}
+M.~Denuit, C.~Lef\`evre and M.~Shaked, \emph{The $s$-convex orders
+among real random variables, with applications},
+Math. Inequal. Appl. \textbf{1} (1998), 585--613.
+\href{https://doi.org/10.7153/mia-01-56}{doi:10.7153/mia-01-56}.
+
+\bibitem{MM}
+S.~Mani and P.~Mittal,
+\emph{Beyond the square-root barrier: sharp coefficient inequalities
+and extremal rooted forests}, December 21, 2026.
+\href{https://hexagonmath.org/2612.05296v1}{Hexagon 2612.05296v1}.
+
+\bibitem{Schubr}
+S.~Schubr, \emph{Real-rooted polynomials and Bernoulli sums with
+prescribed power sums: simultaneous extremisers beyond sums of functions},
+Luminary Research Archive, edition~1, December 23, 2026.
+\href{https://doi.org/10.5281/zenodo.25555026}{doi:10.5281/zenodo.25555026}.
+
+\end{thebibliography}
+\end{document}
